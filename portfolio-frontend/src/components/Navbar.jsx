@@ -22,6 +22,7 @@ function Navbar() {
     { name: "Certifications", path: "/certifications" },
     { name: "Publications", path: "/publications" },
     { name: "Research", path: "/research" },
+    { name: "Job Analyzer", path: "/job-analyzer" },
     { name: "Resume", path: "/resume" },
     { name: "Contact", path: "/contact" },
   ];

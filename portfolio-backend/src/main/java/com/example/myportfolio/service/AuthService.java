@@ -1,5 +1,7 @@
+
 package com.example.myportfolio.service;
 
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -10,6 +12,8 @@ import com.example.myportfolio.entity.Role;
 import com.example.myportfolio.entity.User;
 import com.example.myportfolio.repository.RoleRepository;
 import com.example.myportfolio.repository.UserRepository;
+import com.example.myportfolio.security.CustomUserDetailsService;
+import com.example.myportfolio.security.JwtService;
 
 @Service
 public class AuthService {
@@ -17,15 +21,21 @@ public class AuthService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
+    private final CustomUserDetailsService userDetailsService;
 
     public AuthService(
             UserRepository userRepository,
             RoleRepository roleRepository,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            JwtService jwtService,
+            CustomUserDetailsService userDetailsService) {
 
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
+        this.userDetailsService = userDetailsService;
     }
 
     // =========================
@@ -68,7 +78,8 @@ public class AuthService {
                 "Registration successful",
                 savedUser.getName(),
                 savedUser.getEmail(),
-                savedUser.getRole().getName()
+                savedUser.getRole().getName(),
+                null
         );
     }
 
@@ -101,11 +112,19 @@ public class AuthService {
             throw new RuntimeException("Invalid email or password");
         }
 
+        // Load authenticated user details
+        UserDetails userDetails =
+                userDetailsService.loadUserByUsername(user.getEmail());
+
+        // Generate JWT token
+        String token = jwtService.generateToken(userDetails);
+
         return new AuthResponse(
                 "Login successful",
                 user.getName(),
                 user.getEmail(),
-                user.getRole().getName()
+                user.getRole().getName(),
+                token
         );
     }
 }

@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
@@ -18,6 +19,8 @@ import Contact from "./pages/Contact";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import BackendTest from "./pages/BackendTest";
+import JobAnalyzer from "./pages/JobAnalyzer";
 
 function App() {
   return (
@@ -38,11 +41,15 @@ function App() {
           <Route path="/publications" element={<Publications />} />
           <Route path="/research" element={<Research />} />
           <Route path="/resume" element={<Resume />} />
-          <Route path="/contact" element={<Contact />} />
+          <Route path="/contact" element={<Contact />}  />
+          <Route path="/job-analyzer" element={<JobAnalyzer />} />
 
           {/* Authentication */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+
+          {/* Backend Connection Test */}
+          <Route path="/backend-test" element={<BackendTest />} />
 
           {/* Invalid URL → Home */}
           <Route path="*" element={<Navigate to="/" replace />} />
