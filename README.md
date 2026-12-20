@@ -1,248 +1,247 @@
-# MyPortfolio
+# LLM-JobAnalyzer-Portfolio 🚀
 
-## 🌐 Full-Stack Personal Portfolio Website
+### AI-Powered Developer Portfolio with Intelligent Job Suitability Analysis
 
-MyPortfolio is a full-stack personal portfolio website developed to present my professional profile, technical skills, education, projects, achievements, publications, and contact information in a structured and interactive way.
-
-The project is divided into two major components:
-
-* **Portfolio Frontend** – Responsible for the user interface and presentation of portfolio information.
-* **Portfolio Backend** – Responsible for backend logic, APIs, and managing portfolio-related data.
-
-The main objective of this project is to create a professional digital presence where recruiters, developers, and other visitors can easily explore my technical background, projects, skills, and achievements.
+An AI-powered full-stack developer portfolio built using **React, Spring Boot, MySQL, and Google's Gemini LLM**. The platform showcases technical skills, projects, education, experience, and certifications while providing an intelligent job analysis feature that evaluates how well a candidate's portfolio matches a given job description.
 
 ---
 
-## 🎯 Project Objective
+## 🌟 Key Features
 
-The objective of MyPortfolio is to build a centralized platform that represents my complete professional and technical profile.
+### 🤖 LLM-Powered Job Analyzer
+- Analyze job descriptions using Google's Gemini AI.
+- Generate an estimated job suitability score (0–100).
+- Identify matching and missing skills.
+- Highlight candidate strengths.
+- Provide personalized improvement recommendations.
+- Present evidence from the candidate's portfolio.
 
-Instead of maintaining information across different platforms, the portfolio brings important details together in one place, including:
+### 👩‍💻 Developer Portfolio
+- Professional portfolio interface.
+- Technical skills and technology showcase.
+- Project portfolio.
+- Education and experience sections.
+- Certifications and achievements.
 
-* Personal introduction
-* About me
-* Technical skills
-* Education
-* Projects
-* Certifications
-* Publications
-* Achievements
-* Resume
-* Contact information
+### 🔐 Authentication and Security
+- User registration and login functionality.
+- JWT-based authentication.
+- Configurable JWT expiration.
+- Environment-based secret management.
 
-The project also demonstrates my practical understanding of **frontend development, backend development, REST APIs, database integration, and full-stack application architecture**.
+### ⚙️ Full-Stack Architecture
+- React frontend with Vite.
+- Spring Boot REST API backend.
+- MySQL database integration.
+- Gemini LLM integration for intelligent analysis.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, Vite, CSS |
+| Backend | Java 21, Spring Boot |
+| Database | MySQL |
+| AI / LLM | Google Gemini API, Gemini Java SDK |
+| Authentication | Spring Security, JWT |
+| Build Tool | Maven |
+| API Communication | REST APIs, Axios |
+| Version Control | Git, GitHub |
 
 ---
 
 ## 🏗️ Project Architecture
 
-The application follows a client-server architecture consisting of:
-
 ```text
-                    MyPortfolio
-                        │
-             ┌──────────┴──────────┐
-             │                     │
-      Portfolio Frontend     Portfolio Backend
-             │                     │
-        User Interface          Backend APIs
-             │                     │
-             └──────────┬──────────┘
-                        │
-                    Database
-```
-
-### Frontend
-
-The frontend provides the interactive interface through which visitors can explore portfolio information.
-
-It is responsible for:
-
-* Displaying personal information
-* Showing skills and technologies
-* Presenting projects
-* Displaying education and achievements
-* Providing navigation between sections
-* Providing the contact interface
-* Communicating with backend APIs
-
-### Backend
-
-The backend provides the server-side functionality required by the portfolio application.
-
-It is responsible for:
-
-* Managing portfolio data
-* Providing REST API endpoints
-* Processing requests from the frontend
-* Connecting the application with persistent data
-* Separating application logic from the presentation layer
-
----
-
-# 💻 Technology Stack
-
-| Category        | Technologies                 |
-| --------------- | ---------------------------- |
-| Frontend        | React, JavaScript, HTML, CSS |
-| Backend         | Java, Spring Boot            |
-| API             | REST API                     |
-| Database        | MySQL                        |
-| AI/ML           | Python, BERT, Random Forest  |
-| NLP             | Natural Language Processing  |
-| Explainability  | LIME                         |
-| API Testing     | Postman                      |
-| Deployment      | Vercel, Railway, Render      |
-| Version Control | Git, GitHub                  |
-
----
-
-# 📁 Project Structure
-
-The repository is organized into separate frontend and backend applications:
-
-```text
-myportfolio/
+LLM-JobAnalyzer-Portfolio/
 │
 ├── portfolio-frontend/
 │   ├── src/
-│   ├── public/
-│   ├── package.json
-│   └── ...
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── styles/
+│   └── package.json
 │
 ├── portfolio-backend/
-│   ├── src/
-│   ├── ...
-│   └── ...
+│   ├── src/main/java/
+│   │   └── com/example/myportfolio/
+│   │       ├── controller/
+│   │       ├── dto/
+│   │       ├── entity/
+│   │       ├── repository/
+│   │       ├── security/
+│   │       └── service/
+│   │
+│   ├── src/main/resources/
+│   │   └── application.properties
+│   └── pom.xml
 │
-└── .gitignore
+└── README.md
 ```
-
-This separation makes the application easier to maintain and allows frontend and backend development to evolve independently.
-
-The current GitHub repository contains these two primary directories.
 
 ---
 
-# 🔄 Application Workflow
+## 🧠 How the AI Job Analyzer Works
 
-The general workflow of the portfolio is:
+1. The user enters a job title and job description.
+2. The React frontend sends the information to the Spring Boot backend.
+3. The backend combines the job requirements with the candidate's portfolio information.
+4. The Gemini LLM evaluates the candidate's suitability.
+5. The backend processes the AI-generated response.
+6. The frontend displays the suitability score, matching skills, missing skills, strengths, and recommendations.
+
+### Example Analysis Output
+
+| Evaluation | Result |
+|---|---|
+| Suitability Score | 85/100 |
+| Matching Skills | Java, Spring Boot, MySQL |
+| Missing Skills | JUnit, Docker |
+| Strengths | Backend development foundation |
+| Recommendations | Improve testing and deployment skills |
+
+*Example output for illustration only.*
+
+---
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+Install the following:
+
+- Java 21 or later
+- Node.js and npm
+- MySQL 8 or later
+- Git
+- Google Gemini API key
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/nathrajeswaree26-netizen/LLM-JobAnalyzer-Portfolio.git
+
+cd LLM-JobAnalyzer-Portfolio
+```
+
+### 2. Configure the Database
+
+Create a MySQL database:
+
+```sql
+CREATE DATABASE myportfolio;
+```
+
+Configure your database credentials through environment variables.
+
+### 3. Configure Environment Variables
+
+Set the following environment variables before starting the backend:
 
 ```text
-Visitor
-   ↓
-Portfolio Website
-   ↓
-Frontend Interface
-   ↓
-Backend API
-   ↓
-Portfolio Data
-   ↓
-Response
-   ↓
-Frontend Display
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=myportfolio
+DB_USERNAME=root
+DB_PASSWORD=your_mysql_password
+
+GEMINI_API_KEY=your_gemini_api_key
+
+JWT_SECRET=your_base64_encoded_secret
 ```
 
-When a visitor opens the portfolio, the frontend provides the user interface and communicates with the backend whenever application data needs to be retrieved or processed.
+**Important:** Never commit API keys, database passwords, JWT secrets, or `.env` files to GitHub.
+
+### 4. Start the Backend
+
+Open a terminal:
+
+```bash
+cd portfolio-backend
+```
+
+For Windows:
+
+```cmd
+set DB_PASSWORD=your_mysql_password
+set GEMINI_API_KEY=your_gemini_api_key
+set JWT_SECRET=your_base64_encoded_secret
+
+mvnw.cmd spring-boot:run
+```
+
+Backend runs at:
+
+```text
+http://localhost:8080
+```
+
+### 5. Start the Frontend
+
+Open another terminal:
+
+```bash
+cd portfolio-frontend
+npm install
+npm run dev
+```
+
+Frontend runs at the Vite development URL displayed in the terminal, usually:
+
+```text
+http://localhost:5173
+```
 
 ---
 
-# 🎨 User Experience
+## 🔑 API Integration
 
-The portfolio is designed to provide a simple and professional way to explore my technical profile.
+The project includes a backend job analysis endpoint:
 
-The interface focuses on:
+```text
+POST /api/job-analysis/analyze
+```
 
-* Clear navigation
-* Organized information
-* Project presentation
-* Technical skill visibility
-* Easy access to resume
-* Professional contact options
-
-The goal is to make important information accessible without requiring visitors to search through multiple platforms.
+The Spring Boot backend communicates with Google's Gemini API and returns structured job suitability analysis to the React frontend.
 
 ---
 
-# 🔐 Backend and Data Management
+## 🔒 Security Notes
 
-The backend provides a separate layer for managing portfolio information.
-
-This architecture provides several advantages:
-
-* Separation of frontend and backend
-* Better maintainability
-* Structured API communication
-* Centralized data management
-* Easier future development
-* Possibility of extending the application with additional features
+- API keys are managed through environment variables.
+- JWT signing secrets are externally configured.
+- Database credentials are not hardcoded.
+- Sensitive environment files are excluded through `.gitignore`.
 
 ---
 
-# 📈 Future Enhancements
+## 🎯 Project Objectives
 
-Future improvements for MyPortfolio may include:
-
-* Admin dashboard for managing portfolio content
-* Authentication and authorization
-* Dynamic project management
-* Blog section
-* Certificate management
-* Research/publication management
-* Visitor analytics
-* Email notifications
-* Advanced animations
-* Improved accessibility
-* Cloud deployment
-* CI/CD integration
+- Demonstrate full-stack application development.
+- Integrate Large Language Models into a practical application.
+- Explore AI-assisted career and job suitability analysis.
+- Apply REST API development and database integration.
+- Demonstrate authentication and application security.
 
 ---
 
-# 🎓 Learning Outcomes
-
-Developing MyPortfolio helped strengthen practical knowledge of:
-
-* Full-stack web development
-* React development
-* Backend API development
-* REST API architecture
-* Database integration
-* Frontend-backend communication
-* Git and GitHub
-* Project organization
-* Deployment concepts
-* Software development practices
-
-It also provides a practical demonstration of how different technologies can be integrated into one complete application.
-
----
-
-# 👩‍💻 Developer
+## 👩‍💻 Author
 
 **Rajeswaree Nath**
 
-B.Tech – Computer Science and Engineering
-Nalanda Institute of Technology
+B.Tech – Computer Science and Technology
 
-### Areas of Interest
+Nalanda Institute of Technology, Bhubaneswar
 
-* Software Development
-* Web Development
-* Artificial Intelligence
-* Machine Learning
-* Natural Language Processing
-* Full-Stack Development
+GitHub: [@nathrajeswaree26-netizen](https://github.com/nathrajeswaree26-netizen)
 
 ---
 
-# 📌 Conclusion
+## ⭐ Support
 
-MyPortfolio is more than a personal profile website. It is a full-stack application that demonstrates my ability to design, develop, organize, and present a professional software project.
+If you find this project interesting, consider giving the repository a star!
 
-The project combines frontend development, backend services, APIs, database management, and AI/ML project presentation into a single professional platform.
-
-It serves as a central digital portfolio for showcasing my **technical skills, academic journey, projects, research work, achievements, and professional development**.
-
----
-
+**Built with ❤️ using React, Spring Boot, MySQL, and Gemini AI.**
